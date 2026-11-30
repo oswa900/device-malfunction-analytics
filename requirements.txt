@@ -1,0 +1,6 @@
+# Direct dependencies (tested with Python 3.11.8)
+requests==2.34.2
+python-dotenv==1.2.4
+pyarrow==26.0.1
+duckdb==2.0.1
+matplotlib==3.11.2

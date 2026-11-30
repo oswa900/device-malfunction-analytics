@@ -1,0 +1,15 @@
+# Secrets: the openFDA API key
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Downloaded data and generated files (too large for Git)
+data/
+output/
+
+# Private interview notes
+INTERVIEW_PREPARATION.md
