@@ -80,6 +80,17 @@ class SyntheticClient:
         }
 
 
+def split_rows(rows: int, month_count: int, seed: int) -> list[int]:
+    """Give each month a different number of rows. The total does not change."""
+    rng = random.Random(seed)
+    weights = [rng.randint(85, 115) for _ in range(month_count)]
+    # Give each month one row, then divide the rest using the weights.
+    remaining = rows - month_count
+    sizes = [1 + remaining * weight // sum(weights) for weight in weights]
+    sizes[-1] += rows - sum(sizes)  # rows left over after rounding down
+    return sizes
+
+
 def create(data_dir: Path, rows: int, start: str, end: str, seed: int = 2026) -> int:
     """Create the reports for every month. Return the number of reports saved."""
     months = list_months(start, end)
@@ -87,10 +98,8 @@ def create(data_dir: Path, rows: int, start: str, end: str, seed: int = 2026) ->
         raise AppError("Use at least one row for each month")
     if data_dir.exists() and any(data_dir.iterdir()):
         raise AppError(f"The folder is not empty: {data_dir}. Use a new folder.")
-    base, extra = divmod(rows, len(months))
     saved = 0
-    for index, month in enumerate(months):
-        month_rows = base + (index < extra)
+    for month, month_rows in zip(months, split_rows(rows, len(months), seed)):
         client = SyntheticClient(month, month_rows, month == months[-1], seed)
         state = download_month(client, data_dir, month, source="synthetic")
         if state.status != COMPLETE:
