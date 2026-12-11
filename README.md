@@ -1,5 +1,7 @@
 # Device Malfunction Analytics
 
+[![CI](https://github.com/oswa900/device-malfunction-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/oswa900/device-malfunction-analytics/actions/workflows/ci.yml)
+
 A data pipeline and interactive dashboard for exploring public medical device
 malfunction reports from the [openFDA API](https://open.fda.gov/apis/device/event/).
 It is designed to download, check, and analyze millions of reports.
